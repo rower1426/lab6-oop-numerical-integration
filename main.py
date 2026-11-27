@@ -8,3 +8,10 @@ def new_func(x):
 rect=RectangleIntegrator(new_func, 0.0, 1.0)
 trap=TrapezoidIntegrator(new_func, 0.0, 1.0)
 simps=SimpsonIntegrator.from_dict(new_func, {'a': 0.0, 'b': 1.0})
+
+for obj in rect, trap, simps:
+    if obj.validate_bounds(obj.a, obj.b):
+        print(obj.__str__())
+        obj.adaptive_integrate(0.0001)
+    else:
+        print(f'Check integrating bounds for {obj.method_name}')
