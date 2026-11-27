@@ -3,7 +3,7 @@ class BaseIntegrator:
     Батьківський клас-інтегратор
 
     """
-    def __init__(self, func: function, a:int, b:int, order=None):
+    def __init__(self, func: function, a:float, b:float, order=None):
         """
         Конструктор батьківського класу 
             
